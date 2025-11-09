@@ -1,0 +1,243 @@
+/* Dancing Cat Container */
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Title */
+.title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: titleBounce 2s ease-in-out infinite;
+}
+
+@keyframes titleBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Cat Wrapper */
+.cat-wrapper {
+  margin: 2rem 0;
+  perspective: 1000px;
+}
+
+/* Dancing Cat */
+.dancing-cat {
+  width: 250px;
+  height: 250px;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  will-change: transform;
+  transition: all 0.3s ease;
+}
+
+.dancing-cat.dancing {
+  animation:
+    dance 2s ease-in-out infinite,
+    jump 1.5s ease-in-out infinite,
+    rotate 3s ease-in-out infinite,
+    wiggle 0.5s ease-in-out infinite;
+}
+
+.dancing-cat.paused {
+  animation: none;
+}
+
+/* Dance Animation - Left and Right Movement */
+@keyframes dance {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+  }
+  25% {
+    transform: translateX(-20px) scale(1.05);
+  }
+  75% {
+    transform: translateX(20px) scale(1.05);
+  }
+}
+
+/* Jump Animation - Up and Down Movement */
+@keyframes jump {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+/* Rotate Animation */
+@keyframes rotate {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+/* Wiggle Animation - Quick Shake */
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(2deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* Control Button */
+.control-button {
+  margin-top: 2rem;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 3px solid white;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+.control-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.control-button:active {
+  transform: scale(0.95);
+}
+
+.control-button:focus {
+  outline: 3px solid #FFD700;
+  outline-offset: 3px;
+}
+
+/* Description Text */
+.description {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  font-weight: 500;
+}
+
+/* Performance Optimization */
+.dancing-cat,
+.title,
+.control-button {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Responsive Design - Mobile */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .dancing-cat {
+    width: 180px;
+    height: 180px;
+  }
+
+  .control-button {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+
+  .dancing-cat-container {
+    padding: 15px;
+  }
+}
+
+/* Responsive Design - Small Mobile */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .dancing-cat {
+    width: 150px;
+    height: 150px;
+  }
+
+  .cat-wrapper {
+    margin: 1.5rem 0;
+  }
+
+  .control-button {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  .description {
+    font-size: 0.85rem;
+    margin-top: 1rem;
+  }
+}
+
+/* Responsive Design - Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .dancing-cat {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* Responsive Design - Desktop Large */
+@media (min-width: 1025px) {
+  .dancing-cat {
+    width: 280px;
+    height: 280px;
+  }
+
+  .title {
+    font-size: 3.5rem;
+  }
+}
+
+/* Touch Device Optimization */
+@media (hover: none) and (pointer: coarse) {
+  .control-button:hover {
+    transform: none;
+  }
+
+  .control-button:active {
+    transform: scale(0.95);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  }
+}
